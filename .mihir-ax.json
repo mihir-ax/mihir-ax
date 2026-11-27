@@ -1,0 +1,46 @@
+{
+  "lastUpdated": 1795798288818,
+  "totalCount": 1,
+  "solved": [
+    {
+      "attempts": [
+        {
+          "code": "#include <bits/stdc++.h>\nusing namespace std;\nusing ll = long long;\nint main(){\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int t; cin>>t;\n    while(t--){\n    \n        int n; cin>>n;\n        \n        vector<ll> a(n), w(n);\n        for(auto &x:a) cin>>x;\n        ll total=accumulate(a.begin(),a.end(),0LL), pref=0;\n        for(int i=0;i<n;i++){\n            ll suf=total-pref;\n            pref+=a[i];\n            w[i]=max(pref,suf);\n        }\n        auto can=[&](ll T){\n            ll s=0;\n            for(int i=0;i<n;i++) if(w[i]>T) s+=a[i];\n            return s<=T;\n        };\n        ll lo=0, hi=total;\n        while(lo<hi){\n            ll mid=lo+(hi-lo)/2;\n            if(can(mid)) hi=mid; else lo=mid+1;\n        }\n        cout<<lo<<'\\n';\n    }\n}\n",
+          "endTimeStr": "22:21",
+          "githubPushed": true,
+          "githubUrl": "",
+          "memory": "0 KB",
+          "runtime": "62 ms",
+          "startTimeStr": "22:21",
+          "timeSpent": 0,
+          "timestamp": 1795798287995
+        }
+      ],
+      "descriptionHtml": "<div class=\"header\"><div class=\"title\">B. Satori Komeiji and the Metro</div><div class=\"time-limit\"><div class=\"property-title\">time limit per test</div>2 seconds</div><div class=\"memory-limit\"><div class=\"property-title\">memory limit per test</div>256 megabytes</div><div class=\"input-file input-standard\"><div class=\"property-title\">input</div>standard input</div><div class=\"output-file output-standard\"><div class=\"property-title\">output</div>standard output</div></div><div><p> </p><p>Deep beneath Gensokyo lies the Former Hell. Satori Komeiji, the mistress of the Palace of the Earth Spirits, has opened a new metro line leading from the surface entrance to the palace. The line has $$$n$$$ stations numbered $$$1, 2, \\ldots, n$$$ in order. If a train stops at station $$$i$$$, it spends $$$a_i$$$ units of time there. Exactly two trains operate on this line.</p><p>For every pair of stations $$$u  \\lt  v$$$, there exists at least one passenger who wants to travel from $$$u$$$ to $$$v$$$. The passenger behaves as follows.</p><ol> <li> If neither of the two trains stops at both $$$u$$$ and $$$v$$$, the passenger walks. The walking time is $$$10^{100}$$$. </li><li> Otherwise, the passenger chooses the train that gives the shorter travel time among all trains that stop at both $$$u$$$ and $$$v$$$. Suppose this chosen train stops at stations $$$p_0  \\lt  p_1  \\lt  \\ldots  \\lt  p_k$$$, with $$$p_l = u$$$ and $$$p_r = v$$$. Then the travel time is $$$\\sum_{i=l}^{r} a_{p_i}$$$. </li></ol><p>Satori may decide, independently for the two trains, which stations each train stops at. She wants to minimize the maximum travel time over all passengers. Output that minimum possible value.</p></div><div class=\"input-specification\"><div class=\"section-title\">Input</div><p>Each test contains multiple test cases. The first line contains the number of test cases $$$t$$$ ($$$1 \\le t \\le 10^4$$$). The description of the test cases follows.</p><p>The first line of each case contains an integer $$$n$$$ ($$$2 \\le n \\le 10^5$$$).</p><p>The second line of each case contains $$$n$$$ integers $$$a_1, a_2, \\ldots, a_n$$$ ($$$1 \\le a_i \\le 10^9$$$).</p><p>It is guaranteed that the sum of $$$n$$$ over all test cases does not exceed $$$10^5$$$.</p></div><div class=\"output-specification\"><div class=\"section-title\">Output</div><p>For each test case, output a single integer&nbsp;— the minimum possible maximum travel time.</p></div><div class=\"sample-tests\"><div class=\"section-title\">Example</div><div class=\"sample-test\"><div class=\"input\"><div class=\"title\">Input</div><pre data-content=\"4\n4\n1 2 3 4\n4\n1 1 1 1\n2\n5 7\n5\n1 10 10 10 1\n\"><div class=\"test-example-line test-example-line-even test-example-line-0\">4</div><div class=\"test-example-line test-example-line-odd test-example-line-1\">4</div><div class=\"test-example-line test-example-line-odd test-example-line-1\">1 2 3 4</div><div class=\"test-example-line test-example-line-even test-example-line-2\">4</div><div class=\"test-example-line test-example-line-even test-example-line-2\">1 1 1 1</div><div class=\"test-example-line test-example-line-odd test-example-line-3\">2</div><div class=\"test-example-line test-example-line-odd test-example-line-3\">5 7</div><div class=\"test-example-line test-example-line-even test-example-line-4\">5</div><div class=\"test-example-line test-example-line-even test-example-line-4\">1 10 10 10 1</div></pre></div><div class=\"output\"><div class=\"title\">Output</div><pre data-content=\"7\n3\n12\n22\n\"><div class=\"test-example-line test-example-line-odd test-example-line-1\">7</div><div class=\"test-example-line test-example-line-even test-example-line-2\">3</div><div class=\"test-example-line test-example-line-odd test-example-line-3\">12</div><div class=\"test-example-line test-example-line-even test-example-line-4\">22</div></pre></div></div></div><div class=\"note\"><div class=\"section-title\">Note</div><p>In the first two test cases, an optimal arrangement is to make one train stop at every station and the other train stop only at stations $$$\\{1, 2, 4\\}$$$.</p><p>In the first test case, the maximum travel time is then $$$7$$$: it is attained by the passenger travelling from $$$3$$$ to $$$4$$$ on the first train and by the passenger travelling from $$$1$$$ to $$$4$$$ on the second train.</p><p>In the second test case, the maximum travel time is $$$3$$$, attained, for example, by the passenger travelling from $$$1$$$ to $$$3$$$ on the first train and by the passenger travelling from $$$1$$$ to $$$4$$$ on the second train.</p><p>In the third test case, the line has only two stations, so both trains stop at both of them, and the only passenger travels from $$$1$$$ to $$$2$$$: the answer is $$$a_1 + a_2 = 12$$$.</p></div>",
+      "descriptionText": "B. Satori Komeiji and the Metrotime limit per test2 secondsmemory limit per test256 megabytesinputstandard inputoutputstandard output Deep beneath Gensokyo lies the Former Hell. Satori Komeiji, the mistress of the Palace of the Earth Spirits, has opened a new metro line leading from the surface entrance to the palace. The line has $n$ stations numbered $1, 2, \\ldots, n$ in order. If a train stops at station $i$, it spends $a_i$ units of time there. Exactly two trains operate on this line.For every pair of stations $u  \\lt  v$, there exists at least one passenger who wants to travel from $u$ to $v$. The passenger behaves as follows.  If neither of the two trains stops at both $u$ and $v$, the passenger walks. The walking time is $10^{100}$.  Otherwise, the passenger chooses the train that gives the shorter travel time among all trains that stop at both $u$ and $v$. Suppose this chosen train stops at stations $p_0  \\lt  p_1  \\lt  \\ldots  \\lt  p_k$, with $p_l = u$ and $p_r = v$. Then the travel time is $\\sum_{i=l}^{r} a_{p_i}$. Satori may decide, independently for the two trains, which stations each train stops at. She wants to minimize the maximum travel time over all passengers. Output that minimum possible value.InputEach test contains multiple test cases. The first line contains the number of test cases $t$ ($1 \\le t \\le 10^4$). The description of the test cases follows.The first line of each case contains an integer $n$ ($2 \\le n \\le 10^5$).The second line of each case contains $n$ integers $a_1, a_2, \\ldots, a_n$ ($1 \\le a_i \\le 10^9$).It is guaranteed that the sum of $n$ over all test cases does not exceed $10^5$.OutputFor each test case, output a single integer — the minimum possible maximum travel time.ExampleInput441 2 3 441 1 1 125 751 10 10 10 1Output731222NoteIn the first two test cases, an optimal arrangement is to make one train stop at every station and the other train stop only at stations $\\{1, 2, 4\\}$.In the first test case, the maximum travel time is then $7$: it is attained by the passenger travelling from $3$ to $4$ on the first train and by the passenger travelling from $1$ to $4$ on the second train.In the second test case, the maximum travel time is $3$, attained, for example, by the passenger travelling from $1$ to $3$ on the first train and by the passenger travelling from $1$ to $4$ on the second train.In the third test case, the line has only two stations, so both trains stop at both of them, and the only passenger travels from $1$ to $2$: the answer is $a_1 + a_2 = 12$.",
+      "difficulty": "Easy",
+      "lang": "cpp",
+      "markdownContent": "",
+      "platform": "codeforces",
+      "questionId": "2287B",
+      "rating": null,
+      "ratingDifficulty": "Unrated",
+      "title": "B. Satori Komeiji and the Metro",
+      "titleSlug": "satori-komeiji-and-the-metro",
+      "topicTags": [
+        {
+          "name": "binary search",
+          "slug": "binary-search"
+        },
+        {
+          "name": "greedy",
+          "slug": "greedy"
+        },
+        {
+          "name": "two pointers",
+          "slug": "two-pointers"
+        }
+      ]
+    }
+  ]
+}
